@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'mock.dart';
 
 void main() {
   runApp(const ZX());
@@ -8,7 +8,6 @@ void main() {
 class ZX extends StatelessWidget {
   const ZX({super.key});
 
-  // Function called when menu icon is pressed
   void doSomething() {
     debugPrint("bla");
   }
@@ -26,7 +25,6 @@ class ZX extends StatelessWidget {
           backgroundColor: Colors.blue,
           title: const Text("Profile"),
         ),
-
         body: SingleChildScrollView(
           child: Center(
             child: Column(
@@ -87,7 +85,7 @@ class ZX extends StatelessWidget {
 
                 const SizedBox(height: 40),
 
-                // Four information cards
+                // Four reusable cards in two columns
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: LayoutBuilder(
@@ -99,21 +97,37 @@ class ZX extends StatelessWidget {
                         spacing: 12,
                         runSpacing: 12,
                         children: [
-                          infoCard(
-                            cardWidth,
-                            Colors.yellowAccent,
+                          SizedBox(
+                            width: cardWidth,
+                            child: const Block(
+                              'assets/images/card.png',
+                              '80%',
+                              colours: Colors.yellowAccent,
+                            ),
                           ),
-                          infoCard(
-                            cardWidth,
-                            Colors.yellowAccent,
+                          SizedBox(
+                            width: cardWidth,
+                            child: const Block(
+                              'assets/images/card.png',
+                              '90%',
+                              colours: Colors.yellowAccent,
+                            ),
                           ),
-                          infoCard(
-                            cardWidth,
-                            Colors.purpleAccent,
+                          SizedBox(
+                            width: cardWidth,
+                            child: const Block(
+                              'assets/images/card.png',
+                              '75%',
+                              colours: Colors.purpleAccent,
+                            ),
                           ),
-                          infoCard(
-                            cardWidth,
-                            Colors.yellowAccent,
+                          SizedBox(
+                            width: cardWidth,
+                            child: const Block(
+                              'assets/images/card.png',
+                              '85%',
+                              colours: Colors.yellowAccent,
+                            ),
                           ),
                         ],
                       );
@@ -126,38 +140,6 @@ class ZX extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  // Reusable widget for information cards
-  Widget infoCard(double width, Color color) {
-    return Container(
-      width: width,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Image.asset(
-            'assets/images/card.png',
-            width: 38,
-            height: 38,
-            fit: BoxFit.cover,
-          ),
-          const SizedBox(height: 10),
-          const Text(
-            "80%",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-            ),
-          ),
-          const SizedBox(height: 10),
-          const Text("Hega"),
-        ],
       ),
     );
   }
